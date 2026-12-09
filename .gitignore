@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local settings and secrets (copy .env.example to .env.local)
+.env.local
+.env*.local
+*-key.json
+*service-account*.json
+serviceAccount*.json
+
+# Firebase CLI cache and emulator logs
+.firebase/
+firebase-debug*.log
+firestore-debug.log
+ui-debug.log
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Full-size original of the PAKUTASO hero photo: its licence allows using it on the site but not
+# redistributing the image file itself. The resized copies in public/ are what the site uses.
+design/hero-original.png

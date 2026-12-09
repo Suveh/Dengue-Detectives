@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// Dengue Detectives security rules.
+// Roles live in users/{uid}.role: student | monitor | teacher | admin.
+// The first admin is set by hand in the Firebase console (see README).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function profilePath() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    function hasProfile() { return signedIn() && exists(profilePath()); }
+    function me() { return get(profilePath()).data; }
+    function isAdmin() { return hasProfile() && me().role == 'admin'; }
+    function isStaff() { return hasProfile() && me().role in ['teacher', 'admin']; }
+    function isMonitor() { return hasProfile() && me().role == 'monitor'; }
+    // A member is in a group, or is a monitor, teacher or admin.
+    // A new account (a student with no group yet) is not a member and cannot read anyone's data.
+    function isMember() {
+      return hasProfile() && (me().groupId != null || me().role in ['monitor', 'teacher', 'admin']);
+    }
+
+    match /users/{uid} {
+      // Everyone may read their own profile; members may read everyone's.
+      allow read: if (signedIn() && request.auth.uid == uid) || isMember();
+      // A new account always starts as a student with no group.
+      // An admin may also make the profile for a login they created (a student or zone leader, never staff).
+      allow create: if (signedIn() && request.auth.uid == uid
+          && request.resource.data.role == 'student'
+          && request.resource.data.groupId == null)
+        || (isAdmin() && request.auth.uid != uid
+          && request.resource.data.role in ['student', 'monitor']);
+      // People may change only their own name and language; admins change roles and groups.
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'lang']));
+      allow delete: if isAdmin();
+    }
+
+    match /groups/{id} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+
+    match /tasks/{id} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+
+    match /submissions/{id} {
+      allow read: if isMember();
+      // Students submit for their own group; monitors and staff may log for any group's zone.
+      // Proof-based tasks start as pending with 0 points. Only the quiz and game score
+      // themselves, and they can never claim more than 15 points.
+      allow create: if hasProfile()
+        && request.resource.data.userId == request.auth.uid
+        && (isMonitor() || isStaff() || request.resource.data.groupId == me().groupId)
+        && (
+          (request.resource.data.status == 'pending' && request.resource.data.points == 0)
+          || (request.resource.data.status == 'approved'
+              && request.resource.data.taskType in ['quiz', 'game']
+              && request.resource.data.points >= 0
+              && request.resource.data.points <= 15)
+        );
+      // Only the teacher-in-charge or an admin approves, rejects or changes points.
+      allow update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    // Proof photos are stored apart from submissions so lists stay small and fast.
+    match /photos/{id} {
+      allow read: if isMember();
+      allow create: if hasProfile() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isStaff();
+    }
+  }
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dengue Detectives · Teacher guide</title>
+<meta name="description" content="A two-page guide for teachers: signing in safely, approvals, zone checks, the dashboard, managing groups, people and tasks, and a weekly and monthly routine." />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<style>
+  :root { --brand: #1a6b60; --dark: #113d3c; --amber: #f2b035; --soft: #fdf1d6; --line: #d6e0dc; --ink: #15302c; --muted: #4f6762; --red: #9b2c1f; --redsoft: #fbe9e5 }
+  * { box-sizing: border-box }
+  html { -webkit-text-size-adjust: 100% }
+  body { margin: 0; background: #eef2ef; color: var(--ink); font: 17px/1.5 "Noto Sans", "Segoe UI", system-ui, sans-serif }
+  .page { max-width: 210mm; margin: 0 auto; background: #fff; padding: 22px 22px 28px }
+  .page + .page { margin-top: 18px }
+  header { display: flex; gap: 12px; align-items: center; border-bottom: 3px solid var(--amber); padding-bottom: 10px; margin-bottom: 12px }
+  header img { width: 44px; height: 44px; flex: none }
+  h1 { margin: 0; font-size: 1.45em; line-height: 1.15; color: var(--dark) }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: .9em }
+  .pageno { margin-left: auto; flex: none; font-size: .8em; font-weight: 700; color: var(--muted); border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap }
+  .cols { columns: 2 300px; column-gap: 22px }
+  section { break-inside: avoid; margin: 0 0 12px }
+  h2 { margin: 0 0 4px; font-size: 1.02em; color: var(--brand); display: flex; gap: 8px; align-items: baseline }
+  h2 .n { flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--dark); color: #fff; font-size: .8em; display: inline-grid; place-items: center; transform: translateY(-1px) }
+  p, ul, ol { margin: 0 0 4px }
+  ul, ol { padding-left: 1.2em }
+  li { margin: 0 0 2px }
+  b.ui { background: #e6f1ee; color: var(--dark); border-radius: 5px; padding: 0 4px; font-weight: 700; white-space: nowrap }
+  .tip { background: var(--soft); border-left: 4px solid var(--amber); padding: 6px 9px; border-radius: 0 8px 8px 0; font-size: .93em }
+  .safe { break-inside: avoid; border: 2px solid var(--red); background: var(--redsoft); border-radius: 12px; padding: 8px 12px; margin: 0 0 12px }
+  .safe h2 { color: var(--red) }
+  .safe ul { margin: 0 }
+  .admin { font-size: .78em; font-weight: 700; color: #7a5200; background: var(--soft); border-radius: 999px; padding: 1px 8px; white-space: nowrap }
+  .routine { break-inside: avoid; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 4px }
+  .routine div { border: 2px solid var(--brand); border-radius: 12px; padding: 8px 12px }
+  .routine h2 { color: var(--dark) }
+  .routine ul { list-style: none; padding: 0 }
+  .routine li::before { content: "☐ "; color: var(--brand) }
+  footer { margin-top: 10px; font-size: .8em; color: var(--muted); text-align: center }
+  .noprint { text-align: center; margin: 14px 0 0 }
+  .noprint button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--brand); color: #fff; cursor: pointer }
+  .noprint button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px }
+  @page { size: A4; margin: 11mm 12mm }
+  @media print {
+    body { background: #fff; font-size: 9.6pt; line-height: 1.38 }
+    .page { max-width: none; padding: 0 }
+    .page + .page { margin-top: 0; break-before: page }
+    .noprint { display: none }
+    header img { width: 34px; height: 34px }
+    section, .safe { margin-bottom: 7px }
+    .cols { columns: 2; column-gap: 7mm }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="page">
+  <header>
+    <img src="./favicon.svg" alt="" />
+    <div>
+      <h1>Dengue Detectives · Teacher guide</h1>
+      <p>For the teacher-in-charge. Groups earn points together each month. You approve every point, except the quiz and the game, which score themselves.</p>
+    </div>
+    <span class="pageno">Page 1 of 2</span>
+  </header>
+
+  <div class="cols">
+    <section>
+      <h2><span class="n">1</span>Sign in</h2>
+      <ol>
+        <li>Open <b>dengue-detectives.web.app</b>.</li>
+        <li>Tap the <b class="ui">Teacher / Admin</b> tab (not <b class="ui">Student</b>). Type your email and password and tap <b class="ui">Sign in</b>.</li>
+        <li>Forgot your password? Type your email, then tap <b class="ui">Forgot password?</b> just under the password box. A reset link comes by email.</li>
+        <li>Change the language at the top: <b class="ui">EN</b> <b class="ui">සිං</b> <b class="ui">தமி</b>.</li>
+      </ol>
+    </section>
+
+    <div class="safe">
+      <h2>Keep your account safe</h2>
+      <ul>
+        <li>Use a strong password. Never share it with students.</li>
+        <li>On a shared tablet, always tap <b class="ui">Sign out</b> (top right) when you finish.</li>
+        <li>If the browser offers to save your password, tap <b class="ui">Never</b>.</li>
+        <li>Think someone knows it? Use <b class="ui">Forgot password?</b> to set a new one straight away.</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2><span class="n">2</span>New teachers</h2>
+      <p>Tap <b class="ui">Create account</b> on the <b class="ui">Teacher / Admin</b> tab. Every new account starts as a <b>Student</b>. Then ask the admin to give you the <b class="ui">Teacher-in-charge</b> role in <b class="ui">Manage</b> → <b class="ui">People</b>. Sign out and in again if the menu does not change.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">3</span>Approvals</h2>
+      <p>Open <b class="ui">Approvals</b>. It has two tabs.</p>
+      <ul>
+        <li><b class="ui">Waiting (n)</b>: each card shows the task, first name, group, date, note and photo. The <b class="ui">Points</b> box starts at full points; lower it for part-done work. Tap <b class="ui">Approve</b> (points go to the whole group) or <b class="ui">Reject</b>.</li>
+        <li><b class="ui">Recent decisions</b> (under the cards) shows “<b>by you</b>” or “<b>by</b> &lt;name&gt;”. Tick <b class="ui">Only mine</b> to see just yours. Tap <b class="ui">Undo</b> to send a card back.</li>
+        <li><b class="ui">History</b>: every decision. Filter by <b class="ui">Month</b>, <b class="ui">Group</b>, <b class="ui">Task</b> and <b class="ui">Status</b>; tick <b class="ui">Include quiz and game</b> to see those too. Tap <b class="ui">Show … more</b> at the bottom to see older rows.</li>
+        <li>To fix an old decision, tap <b class="ui">Change</b>: pick <b class="ui">Approved</b> or <b class="ui">Not approved</b>, set the points, write a short <b class="ui">Reason</b> and tap <b class="ui">Save</b>. Or tap <b class="ui">Send back to waiting</b>.</li>
+        <li>Reject any photo that shows a face. Photos must show places only.</li>
+      </ul>
+      <p class="tip">Quiz and game points count once per student per month (up to 15). Later tries are practice.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span>Zone checks</h2>
+      <p>Open <b class="ui">Zone check</b>. Under <b class="ui">Zones this week</b>, <b class="ui">Due now</b> or <b class="ui">Not checked yet</b> means no check for 7 days or more: remind that group’s zone leader.</p>
+      <ul>
+        <li>Checks come to <b class="ui">Approvals</b> with <b>Found</b> and <b>Cleared</b> counts.</li>
+        <li><b>Found 0 / Cleared 0</b> can be real: a clean zone is good news. Approve it.</li>
+        <li>If a check looks too quick (no note, no photo, many in a row), ask the zone leader for a photo next time, or lower the points.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">5</span>Dashboard</h2>
+      <ul>
+        <li><b class="ui">Month</b> (top right) chooses the month.</li>
+        <li><b class="ui">Group leaderboard</b>: points for the month or year. <b class="ui">Leading this month</b> shows the top group.</li>
+        <li><b>Spots cleared per zone</b>: dark bar = cleared, pale bar = found.</li>
+      </ul>
+    </section>
+  </div>
+  <footer>Page 2: Manage (admin) and the weekly / monthly routine →</footer>
+</div>
+
+<div class="page">
+  <header>
+    <img src="./favicon.svg" alt="" />
+    <div>
+      <h1>Manage <span class="admin">Admin account</span></h1>
+      <p>Only an <b>Admin</b> account has <b class="ui">Manage</b> in the menu. It has three tabs: <b class="ui">Groups</b>, <b class="ui">People</b> and <b class="ui">Tasks</b>. Not an admin? Ask the admin to do these steps.</p>
+    </div>
+    <span class="pageno">Page 2 of 2</span>
+  </header>
+
+  <div class="cols">
+    <section>
+      <h2><span class="n">6</span>Groups</h2>
+      <ul>
+        <li>At the top, an amber note says how many <b>people are not in a group yet</b>. Green means everyone is in a group.</li>
+        <li>Each group shows its members as chips. Tap <b>×</b> on a chip to take someone out of the group.</li>
+        <li>Tap <b class="ui">+ Add</b> at the end of the chips to see the waiting students. Tick names and tap <b class="ui">Add to group</b>.</li>
+        <li><b class="ui">Add group</b> or <b class="ui">Edit</b>: give each group <b>one zone letter</b> (A, B, C…) and a <b class="ui">Zone place</b> (for example “Canteen”). Two groups cannot share a name or a zone letter.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">7</span>People</h2>
+      <ol>
+        <li><b class="ui">Add students</b>: choose the <b class="ui">Group</b> and <b class="ui">Class</b>, type <b>first names</b> (one per line) and tap <b class="ui">Create logins</b>. Login cards appear (8 per A4 page). Tap <b class="ui">Print</b> straight away: passwords are not saved and cannot be shown again.</li>
+        <li>Students can also sign up themselves on the <b class="ui">Student</b> tab. They wait under <b class="ui">No group</b> until you add them.</li>
+        <li>Use the role box to choose <b>Student</b>, <b>Zone leader</b>, <b>Teacher-in-charge</b> or <b>Admin</b>. Use <b class="ui">Search by name</b> to find someone.</li>
+        <li>Forgotten password? Tap <b class="ui">New login</b> under the name, then <b class="ui">Yes, make a new login</b>, and print the new card. Group and points stay; the old login stops working.</li>
+        <li>Left the school? Tap the bin, then <b class="ui">Yes, remove</b>. Their past work and points stay.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="n">8</span>Tasks</h2>
+      <ul>
+        <li>Turn on the <b class="ui">On this month</b> switch for the tasks students should see. Tap the pen (<b class="ui">Edit</b>) to change a task’s <b class="ui">Points</b>.</li>
+        <li>Quiz: set the <b class="ui">Time limit</b> for the whole quiz (<b class="ui">No time limit</b>, or 2, 3, 4, 5 or 8 minutes; 4 is the default). Tap <b class="ui">Save</b>. The timer starts when the student taps <b class="ui">Start</b>; unanswered questions count as wrong.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="routine">
+    <div>
+      <h2>Every week</h2>
+      <ul>
+        <li>Clear the <b class="ui">Waiting</b> tab in <b class="ui">Approvals</b>.</li>
+        <li>Look at zone checks: is any check too quick? Ask for a photo.</li>
+        <li>Open <b class="ui">Zone check</b>: remind leaders of any zone that is <b class="ui">Due now</b>.</li>
+        <li>Check photos show places only, never faces.</li>
+        <li>Add waiting students with <b class="ui">+ Add</b> in <b class="ui">Groups</b> <span class="admin">Admin</span>.</li>
+        <li>Sign out of shared tablets.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Every month</h2>
+      <ul>
+        <li>Before the month ends, clear <b class="ui">Approvals</b> so the leaderboard is final.</li>
+        <li>In <b class="ui">History</b>, choose last month and look over any changes and their reasons.</li>
+        <li>On the <b class="ui">Dashboard</b>, choose last month and announce the group <b class="ui">Leading this month</b>.</li>
+        <li>Remind students: the new month’s quiz and game count again.</li>
+        <li>Set which tasks are <b class="ui">On this month</b> and the quiz <b class="ui">Time limit</b> <span class="admin">Admin</span>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>Dengue Detectives · Find it. Clear it. Keep it clear.</footer>
+</div>
+  <p class="noprint"><button type="button" onclick="window.print()">Print this guide</button></p>
+</main>
+</body>
+</html>

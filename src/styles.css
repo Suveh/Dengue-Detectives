@@ -1,0 +1,100 @@
+/*
+VOICE  friendly school noticeboard, clear enough for a 12-year-old and a principal
+IDEA   a class noticeboard come alive: pinned task cards, a points board, a zone map
+PICTURE the schoolyard game scene and the group's big points number
+COLOUR deck colours: deep teal ground, leaf green, amber for points; mint paper cards
+TYPE   Baloo 2 headings; Noto Sans with Sinhala and Tamil for everything else
+LAYOUT one column on phones, two on wide screens; actions always at thumb reach
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f2, #0c1a19);
+  --surface: light-dark(#ffffff, #132927);
+  --surface-2: light-dark(#e7eee6, #1b3633);
+  --ink: light-dark(#15302c, #e6efeb);
+  --muted: light-dark(#4f6460, #a5bab4);
+  --line: light-dark(#d6e0d8, #2a4743);
+  --brand: light-dark(#1a6b60, #4fb3a3);
+  --brand-ink: light-dark(#ffffff, #06201d);
+  --deep: light-dark(#113d3c, #0a2b29);
+  --amber: #f2b035;
+  --amber-soft: light-dark(#fdf1d6, #3d3014);
+  --red: light-dark(#c8352b, #ff7b6e);
+  --red-soft: light-dark(#fbe5e2, #3c1c19);
+  --green-soft: light-dark(#ddf1e6, #173a2c);
+  --radius: 16px;
+  --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 6px 20px rgb(17 61 60 / .07);
+  --font: 'Noto Sans', 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif;
+  --display: 'Baloo 2', 'Noto Sans Sinhala', 'Noto Sans Tamil', system-ui, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 80px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); overflow-x: clip }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; text-wrap: balance; font-weight: 700 }
+h1 { font-size: clamp(30px, 5vw, 44px) }
+h2 { font-size: 24px }
+h3 { font-size: 19px }
+p { margin: 0 }
+button, input, select, textarea { font: inherit; color: inherit }
+a { color: var(--brand) }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+/* layout */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 16px) }
+.stack > * + * { margin-top: 16px }
+.grid2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) } .grid2.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow) }
+.card h2 { margin-bottom: 14px; font-size: 21px }
+.muted { color: var(--muted) }
+.small { font-size: 14px }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.spread { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.nowrap { white-space: nowrap }
+.num { font-variant-numeric: tabular-nums }
+
+/* buttons and fields */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent; background: var(--brand); color: var(--brand-ink); font-weight: 600; cursor: pointer; text-decoration: none; transition: transform .12s, filter .12s }
+.btn:hover { filter: brightness(1.06) }
+.btn:active { transform: scale(.98) }
+.btn:disabled { opacity: .5; cursor: not-allowed }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line) }
+.btn.amber { background: var(--amber); color: #2a1d00 }
+.btn.danger { background: var(--red); color: #fff }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: 14px }
+.iconbtn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; cursor: pointer }
+label.field { display: grid; gap: 6px; font-weight: 600; font-size: 14px }
+.field input, .field select, .field textarea, input.inp, select.inp { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; font-weight: 400 }
+.field textarea { min-height: 96px; resize: vertical }
+.hint { font-weight: 400; font-size: 13px; color: var(--muted) }
+.err { color: var(--red); font-size: 14px }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--ink); white-space: nowrap }
+.chip.ok { background: var(--green-soft); color: light-dark(#14603f, #8fe0b7) }
+.chip.wait { background: var(--amber-soft); color: light-dark(#7a5200, #ffd27a) }
+.chip.no { background: var(--red-soft); color: var(--red) }
+/* Chips never grow wider than their box. A chip that holds a sentence (practice round, time's up …) is a
+   "note": it wraps, centres its text and has softer corners, so it doesn't look like a squashed pill. */
+.chip { max-width: 100% }
+.chip.note { white-space: normal; text-align: center; justify-content: center; padding: 8px 14px; border-radius: 12px; line-height: 1.35 }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--deep); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); z-index: 50; max-width: calc(100vw - 32px); animation: rise .25s ease-out }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 10px) } }
+/* "Sent" message: a small broom sweeps across once. */
+.toast.sweep { overflow: hidden; padding-left: 18px }
+.toast .broom { position: absolute; bottom: 2px; left: 100%; opacity: 0; pointer-events: none; animation: sweep .9s .15s ease-in-out }
+@keyframes sweep { from { left: -26px; opacity: 1; transform: rotate(-10deg) } 50% { transform: rotate(10deg) } 90% { opacity: 1 } }
+
+/* modal */
+.scrim { position: fixed; inset: 0; background: rgb(6 20 19 / .55); display: grid; place-items: end center; z-index: 40; padding: 16px }
+@media (min-width: 640px) { .scrim { place-items: center } }
+.modal { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--surface); border-radius: 20px; padding: 22px }
+.preview { width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line) }
+
+/* Read by screen readers only. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
