@@ -6,6 +6,8 @@ zone checks, the teacher-in-charge approves points, and a dashboard shows the le
 
 Built with React (Vite) and Firebase (Authentication + Cloud Firestore), and it runs on the free Spark plan.
 
+**Live app:** https://dengue-detectives.web.app
+
 ## What's in it
 
 | Who | What they can do |
@@ -28,10 +30,14 @@ You need Node.js 20 or newer.
 
 ```bash
 npm install
+cp .env.example .env.local     # Windows: copy .env.example .env.local
 npm run dev
 ```
 
-Open the address it prints (usually http://localhost:5173). With no Firebase settings, the app runs in
+Fill in the `VITE_FIREBASE_*` values in `.env.local` (see **Connect Firebase** below). Never commit `.env.local`:
+it is listed in `.gitignore`.
+
+Open the address it prints (usually http://localhost:5173). If you leave the values empty, the app runs in
 **demo mode**: it uses a full year of sample data saved only in your browser, and you sign in by picking a person.
 Admins can use **Manage → Reset demo data** to start the demo again.
 
@@ -61,7 +67,10 @@ Admins can use **Manage → Reset demo data** to start the demo again.
 
 ```bash
 npm run build
+firebase deploy                  # website and security rules
+# or only one part:
 firebase deploy --only hosting
+firebase deploy --only firestore:rules
 ```
 
 The app is then live at `https://<your-project-id>.web.app`. To use your own domain (for example a `.org.lk`), go to
@@ -80,8 +89,8 @@ The app is then live at `https://<your-project-id>.web.app`. To use your own dom
 src/
   App.jsx            menu, sign-in state, page switching (#home, #dashboard, #zone-check, #approvals, #manage, #quiz, #game)
   i18n.js            all interface text in English, Sinhala and Tamil
-  content.js         standard tasks, quiz questions and game items (three languages)
-  Scene.jsx          the schoolyard picture used in the game
+  content.js         standard tasks, the 32-question quiz bank and the game objects and scenes (three languages)
+  Scene.jsx          the three game pictures (schoolyard, home garden, canteen)
   data/local.js      demo store (browser storage)
   data/firebase.js   live store (Firebase)
   data/seed.js       demo data
@@ -89,6 +98,16 @@ src/
   pages/             one file per screen
 firestore.rules      who may read and write what
 ```
+
+## Photo credit
+
+The photo of old tyres on the sign-in page (`public/hero.webp`, `public/hero-800.webp`) is a free stock photo from
+**PAKUTASO**: https://www.pakutaso.com/en/20220701207post-41796.html. The app shows the credit "Photo: PAKUTASO"
+on the photo. The full-size original is kept out of this repository, because PAKUTASO's terms do not allow
+redistributing the image file itself. See `design/CREDITS.md`.
+
+Only use photos you took yourselves or that have a free licence (public domain, Unsplash, Pexels), never photos
+from news or organisation websites.
 
 ## Before using it with a real school
 
